@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroDetect AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow" data-i18n="tagline">Smart crop care</p>
+        <h1>AgroDetect AI</h1>
+        <p class="lead" data-i18n="lead">Detect leaf disease, reject non-plant images, and get instant treatment guidance.</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang active" data-lang="en">English</button>
+        <button type="button" class="lang" data-lang="hi">हिंदी</button>
+        <button type="button" class="lang" data-lang="te">తెలుగు</button>
+      </div>
+    </header>
+
+    <section class="panel input-panel">
+      <h2 data-i18n="inputTitle">Upload or Use Camera</h2>
+      <div class="actions">
+        <label for="imageInput" class="btn primary" data-i18n="uploadBtn">Choose Leaf Image</label>
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+        <button id="cameraBtn" class="btn secondary" type="button" data-i18n="cameraBtn">Open Camera</button>
+        <button id="captureBtn" class="btn secondary" type="button" disabled data-i18n="captureBtn">Capture Frame</button>
+        <button id="analyzeBtn" class="btn accent" type="button" disabled data-i18n="analyzeBtn">Analyze</button>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-box">
+          <h3 data-i18n="previewTitle">Selected Image</h3>
+          <img id="preview" alt="Leaf preview" />
+        </div>
+        <div class="media-box camera-box">
+          <h3 data-i18n="liveTitle">Live Camera</h3>
+          <video id="camera" autoplay playsinline muted></video>
+        </div>
+      </div>
+
+      <p class="status" id="statusText">No image selected.</p>
+    </section>
+
+    <section class="panel result-panel" id="resultCard">
+      <h2 data-i18n="resultTitle">Diagnosis Report</h2>
+      <div class="metric-grid">
+        <article>
+          <span data-i18n="diseaseLabel">Disease</span>
+          <strong id="diseaseName">-</strong>
+        </article>
+        <article>
+          <span data-i18n="plantScoreLabel">Plant Confidence</span>
+          <strong id="plantCheck">-</strong>
+          <div class="meter"><div id="plantMeter"></div></div>
+        </article>
+        <article>
+          <span data-i18n="diseaseScoreLabel">Disease Confidence</span>
+          <strong id="confidence">-</strong>
+          <div class="meter"><div id="diseaseMeter"></div></div>
+        </article>
+      </div>
+
+      <div class="top-preds">
+        <h3 data-i18n="topPredsTitle">Top Predictions</h3>
+        <div id="topPredictions"></div>
+      </div>
+
+      <article>
+        <h3 data-i18n="treatmentLabel">Treatment</h3>
+        <p id="treatment">-</p>
+      </article>
+
+      <article>
+        <h3 data-i18n="preventionLabel">Prevention</h3>
+        <p id="prevention">-</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

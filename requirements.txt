@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+tensorflow
+opencv-python
+numpy
+pillow
+deep-translator
+python-multipart
+scikit-learn
